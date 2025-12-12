@@ -13,8 +13,8 @@ export default defineConfig({
   build: {
     lib: {
       entry: resolve(__dirname, 'src/index.ts'),
-      name: 'MantineCustomComponents',
-      fileName: 'mantine-custom-components',
+      name: 'EarthUI',
+      fileName: 'earth-ui',
     },
     rollupOptions: {
       external: ['react', 'react-dom', '@mantine/core', '@mantine/hooks'],
