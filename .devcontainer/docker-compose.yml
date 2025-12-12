@@ -1,0 +1,24 @@
+version: "3.8"
+
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: bf-mantine-custom-ui
+    container_name: bf-mantine-custom-ui
+    volumes:
+      - ..:/home/node/workspace:cached
+      - pnpm-store:/root/.local/share/pnpm/store
+    working_dir: /home/node/workspace
+    ports:
+      - "3000:3000" # Next.js
+      - "6006:6006" # Storybook
+    environment:
+      - NODE_ENV=development
+    tty: true
+    stdin_open: true
+    user: node
+
+volumes:
+  pnpm-store:
